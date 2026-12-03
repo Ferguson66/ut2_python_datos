@@ -1,0 +1,4 @@
+- Responde siempre en español.
+- Usa Python 3.13.15, pathlib (no os.path) y open(..., encoding='utf-8').
+- Si pido ayuda, explica primero; no escribas el programa completo.
+- Nunca incluyas claves, tokens ni datos personales en el código.
