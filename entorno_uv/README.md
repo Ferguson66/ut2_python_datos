@@ -1,0 +1,1 @@
+Proyecto de prueba creado con uv para instalar y ejecutar pandas.

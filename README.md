@@ -8,8 +8,15 @@ En las prácticas se trabajará con archivos y bibliotecas como **pandas** y **N
 
 ```text
 ut2/
+├── .github/
+│   └── copilot-instructions.md  # Reglas para Copilot
+├── .vscode/
+│   └── settings.json            # Intérprete Python del proyecto
 ├── datos/
 │   └── equipos.csv       # Datos de ejemplo para las prácticas
+├── ejercicios/
+│   └── ejercicio00_hola.py # Comprueba el intérprete activo
+├── entorno_uv/           # Proyecto independiente gestionado con uv
 ├── resultados/           # Carpeta para guardar resultados generados
 ├── .venv/                # Entorno virtual local (se crea al configurar el proyecto)
 ├── .gitignore            # Archivos y carpetas que Git debe ignorar
@@ -73,6 +80,15 @@ python -m pip install -r requirements.txt
 python -c "import numpy, pandas; print('Entorno preparado')"
 ```
 
+Para comprobar qué intérprete ejecuta un script:
+
+```powershell
+.\.venv\Scripts\python.exe ejercicios\ejercicio00_hola.py
+```
+
+La ruta que imprime debe terminar en `.venv\Scripts\python.exe`. VS Code también
+usa este intérprete como opción predeterminada para el espacio de trabajo.
+
 Para salir del entorno virtual cuando termines, ejecuta:
 
 ```bash
@@ -90,3 +106,24 @@ python nombre_del_script.py
 ```
 
 Guarda los archivos de salida o los resultados generados en `resultados/`.
+
+## Dependencias y `pip freeze`
+
+`pip freeze` muestra las versiones exactas de los paquetes instalados en el
+entorno activo, incluidas sus dependencias. Se puede guardar esa lista con
+`python -m pip freeze > requirements.txt` y reproducirla después con
+`python -m pip install -r requirements.txt`.
+
+## Prueba con uv
+
+La carpeta `entorno_uv/` contiene un proyecto separado creado con `uv init` y
+`uv add pandas`. uv crea un entorno virtual para ese proyecto y registra sus
+dependencias directas en `pyproject.toml`; además, guarda las versiones
+resueltas en `uv.lock`.
+
+La diferencia es que `venv` solo crea un entorno virtual y `pip` instala
+paquetes dentro de él. Con ese flujo, hay que gestionar por separado la lista
+de dependencias (por ejemplo, con `requirements.txt`). uv reúne la creación del
+entorno, la instalación y la resolución reproducible de dependencias en una
+sola herramienta; no reemplaza el aislamiento del entorno, sino que lo
+automatiza junto con la gestión de paquetes.
